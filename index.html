@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RIZEN X AI | Premium Access</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=El+Messiri:wght@400;500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --dark-bg: #0c0c1e;
+      --card-bg: #1a1a2e;
+      --accent-blue: #0077ff;
+      --accent-purple: #8b5cf6;
+      --neon-blue: #00f5ff;
+      --success-green: #10b981;
+      --error-red: #ef4444;
+      --warning-yellow: #fbbf24;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --modal-bg: #f1f5f9;
+      --telegram-blue: #40c4ff;
+      --telegram-green: #4caf50;
+      --telegram-purple: #ab47bc;
+      --telegram-dark-blue: #0288d1;
+      --gold: #fbbf24;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--dark-bg);
+      color: var(--text-primary);
+      background-image: radial-gradient(circle at 25% 25%, rgba(0, 119, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                        linear-gradient(to bottom, transparent, rgba(12, 12, 30, 0.5));
+    }
+    
+    .font-el-messiri {
+      font-family: 'El Messiri', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .glass-card {
+      background: rgba(26, 26, 46, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.9; }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    @keyframes dash {
+      0% { stroke-dashoffset: 500; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes letter-glow {
+      0%, 100% { text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue); }
+      50% { text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue); }
+    }
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes fade-in {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes success-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    }
+    @keyframes error-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+    @keyframes toast-slide {
+      0% { bottom: -50px; opacity: 0; }
+      10% { bottom: 20px; opacity: 1; }
+      90% { bottom: 20px; opacity: 1; }
+      100% { bottom: -50px; opacity: 0; }
+    }
+    @keyframes win-bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+    @keyframes loss-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } }
+    @keyframes title-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.8; } }
+    @keyframes button-glow { 0%, 100% { box-shadow: 0 0 5px var(--gold), 0 0 10px var(--gold); } 50% { box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold); } }
+    @keyframes modal-fade-in { 0% { opacity: 0; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1); } }
+
+    .float-animation { animation: float 6s ease-in-out infinite; }
+    .pulse-animation { animation: pulse 2s ease-in-out infinite; }
+    .shake-animation { animation: shake 0.5s ease-in-out; }
+    .fade-in-animation { animation: fade-in 0.5s ease-out; }
+    .success-animation { animation: success-pulse 1.5s ease infinite; }
+    .error-animation { animation: error-pulse 1.5s ease infinite; }
+    .letter-glow { animation: letter-glow 1.5s ease-in-out infinite; }
+    .win-animation { animation: win-bounce 0.6s ease-in-out infinite; }
+    .loss-animation { animation: loss-shake 0.5s ease-in-out infinite; }
+    .title-animation { animation: title-pulse 2s ease-in-out infinite; }
+    .button-glow { animation: button-glow 1.5s ease-in-out infinite; }
+    .modal-fade-in { animation: modal-fade-in 0.3s ease-in-out; }
+
+    .login-container, .dashboard-container, .main-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .input-field {
+      background-color: rgba(26, 26, 46, 0.6);
+      border: 1px solid #334155;
+      transition: all 0.3s ease;
+      color: white;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    .input-field:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(0, 119, 255, 0.5);
+      outline: none;
+    }
+
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .checkbox-container input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+    }
+    .checkmark {
+      height: 20px;
+      width: 20px;
+      background-color: rgba(26, 26, 46, 0.6);
+      border: 1px solid #334155;
+      border-radius: 4px;
+      margin-right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .checkbox-container input:checked ~ .checkmark {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+    .checkmark:after {
+      content: "";
+      display: none;
+      color: white;
+    }
+    .checkbox-container input:checked ~ .checkmark:after {
+      display: block;
+    }
+    .checkbox-container .checkmark:after {
+      content: "\f00c";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 12px;
+      color: white;
+    }
+
+    .status-card {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 20px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      z-index: 1000;
+      text-align: center;
+      display: none;
+    }
+    .status-card.success {
+      background-color: var(--success-green);
+      color: white;
+    }
+    .status-card.error {
+      background-color: var(--error-red);
+      color: white;
+    }
+    .status-card.warning {
+      background-color: var(--warning-yellow);
+      color: #000;
+    }
+
+    .timer {
+      font-family: 'El Messiri', sans-serif;
+      letter-spacing: 2px;
+    }
+    
+    .button-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #ffffff;
+      color: #000000;
+      padding: 12px 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      animation: toast-slide 3s ease-in-out forwards;
+      font-weight: 500;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background-color: var(--modal-bg);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 90%;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-title { 
+      color: #1e40af; 
+      font-size: 1.5rem; 
+      font-weight: 700; 
+      margin-bottom: 1rem;
+      font-family: 'Orbitron', sans-serif;
+    }
+    .modal-message { 
+      color: #334155; 
+      font-size: 1rem; 
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .modal-buttons { 
+      display: flex; 
+      justify-content: space-around; 
+      gap: 1rem; 
+    }
+    .modal-button {
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      flex: 1;
+    }
+    .modal-button.yes { 
+      background-color: var(--accent-blue); 
+      color: white; 
+    }
+    .modal-button.yes:hover { 
+      background-color: #2563eb; 
+      transform: translateY(-2px);
+    }
+    .modal-button.no { 
+      background-color: #64748b; 
+      color: white; 
+    }
+    .modal-button.no:hover { 
+      background-color: #475569; 
+      transform: translateY(-2px);
+    }
+
+    .telegram-button {
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .telegram-button:hover { 
+      opacity: 0.9; 
+      transform: translateY(-2px);
+    }
+    #testMessageButton { 
+      background-color: var(--telegram-blue); 
+      box-shadow: 0 4px 6px rgba(64, 196, 255, 0.2);
+    }
+    #sendPredictionButton { 
+      background-color: var(--telegram-green); 
+      box-shadow: 0 4px 6px rgba(76, 175, 80, 0.2);
+    }
+    #sendHistoryButton { 
+      background-color: var(--telegram-purple); 
+      box-shadow: 0 4px 6px rgba(171, 71, 188, 0.2);
+    }
+    #autoSendButton { 
+      background-color: var(--telegram-dark-blue); 
+      box-shadow: 0 4px 6px rgba(2, 136, 209, 0.2);
+    }
+    #autoSendButton.enabled { 
+      background-color: #ef4444; 
+      box-shadow: 0 4px 6px rgba(239, 68, 68, 0.3);
+    }
+
+    .tab-button {
+      padding: 10px 24px;
+      margin: 0 4px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Montserrat', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.85rem;
+    }
+    .tab-button.active { 
+      background-color: var(--accent-blue); 
+      box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+    }
+    .tab-button.inactive { 
+      background-color: #334155; 
+    }
+    .tab-button:hover { 
+      opacity: 0.9; 
+      transform: translateY(-2px);
+    }
+
+    .progress-container {
+      position: relative;
+      height: 6px;
+      border-radius: 3px;
+      overflow: hidden;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue));
+      transition: width 0.5s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-win {
+      background-color: rgba(16, 185, 129, 0.2);
+      color: var(--success-green);
+      border: 1px solid var(--success-green);
+    }
+    .badge-loss {
+      background-color: rgba(239, 68, 68, 0.2);
+      color: var(--error-red);
+      border: 1px solid var(--error-red);
+    }
+    .badge-pending {
+      background-color: rgba(251, 191, 36, 0.2);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div class="login-container" id="loginPage">
+    <div class="glass-card rounded-2xl p-8 w-full max-w-md shadow-2xl float-animation">
+      <div class="text-center mb-8">
+        <svg class="w-full h-[80px] mb-4">
+          <text x="50%" y="50%" dy=".35em" text-anchor="middle" class="font-el-messiri text-4xl fill-none stroke-[var(--neon-blue)] stroke-[2px] stroke-dasharray-500 stroke-dashoffset-500 animate-[dash_5s_linear_infinite]">
+            <tspan class="letter-glow">R</tspan><tspan class="letter-glow">I</tspan><tspan class="letter-glow">Z</tspan><tspan class="letter-glow">E</tspan><tspan class="letter-glow">N</tspan>
+          </text>
+        </svg>
+        <h1 class="text-3xl font-bold gradient-text mb-2">PREMIUM ACCESS</h1>
+        <p class="text-gray-400">Enter your access key to continue</p>
+      </div>
+
+      <div class="space-y-6">
+        <div>
+          <label for="accessKey"Pearson correlation coefficient class="block text-sm font-medium text-gray-300 mb-2">ACCESS KEY</label>
+          <input type="password" id="accessKey" placeholder="Enter your access key" 
+                 class="w-full p-4 rounded-xl input-field placeholder-gray-500 focus:outline-none" />
+        </div>
+
+        <div class="flex items-center justify-between">
+          <label class="checkbox-container text-sm text-gray-300">
+            <input type="checkbox" id="rememberMe">
+            <span class="checkmark"></span>
+            Remember me
+          </label>
+          <a href="#" class="text-sm text-blue-400 hover:text-blue-300 transition-colors">Get Key</a>
+        </div>
+
+        <button id="loginBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold text-lg hover:opacity-90 transition-all shadow-lg pulse-animation button-hover">
+          UNLOCK ACCESS
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Page -->
+  <div class="dashboard-container hidden" id="dashboardPage">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h1 class="text-3xl font-bold gradient-text font-el-messiri">RIZEN AI DASHBOARD</h1>
+          <p class="text-gray-400">Premium Prediction System</p>
+        </div>
+        <button id="logoutBtn" class="px-6 py-2 rounded-lg bg-gradient-to-r from-red-600 to-pink-600 text-white font-bold hover:opacity-90 transition-all button-hover">
+          LOGOUT
+        </button>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 mb-6 shadow-xl">
+        <h2 class="text-xl font-bold gradient-text mb-4">KEY INFORMATION</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-4 border border-gray-700">
+            <div class="text-sm text-gray-400">Key Name</div>
+            <div class="text-lg font-bold mt-1" id="keyName"></div>
+          </div>
+          <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-4 border border-gray-700">
+            <div class="text-sm text-gray-400">Validity</div>
+            <div class="text-lg font-bold mt-1" id="keyValidity"></div>
+          </div>
+          <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-4 border border-gray-700">
+            <div class="text-sm text-gray-400">Status</div>
+            <div class="text-lg font-bold text-green-500 mt-1" id="keyStatus">ACTIVE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 mb-6 shadow-xl">
+        <h2 class="text-xl font-bold gradient-text mb-4">ACCESS TIMER</h2>
+        <div class="text-center py-6">
+          <div class="text-4xl font-bold timer text-blue-400 mb-2" id="countdownTimer"></div>
+          <div class="text-gray-400">Remaining time for your access</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <button id="goToMainBtn" class="py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold hover:opacity-90 transition-all shadow-lg button-hover">
+          GO TO MAIN PAGE
+        </button>
+        <button class="py-4 rounded-xl bg-gradient-to-r from-gray-700 to-gray-800 text-white font-bold hover:opacity-90 transition-all shadow-lg button-hover">
+          EXTEND ACCESS
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Prediction Page -->
+  <div class="main-container hidden" id="mainPage">
+    <div class="container mx-auto max-w-md p-5">
+      <!-- Header with Premium Logo -->
+      <div class="flex flex-col items-center mb-8">
+        <div class="w-full flex justify-center mb-2">
+          <svg class="w-full h-[70px]">
+            <text x="50%" y="50%" dy=".35em" text-anchor="middle" class="font-orbitron text-3xl fill-none stroke-[var(--neon-blue)] stroke-[1.5px] stroke-dasharray-500 stroke-dashoffset-500 animate-[dash_5s_linear_infinite] title-animation">
+              <tspan class="letter-glow">R</tspan><tspan class="letter-glow">I</tspan><tspan class="letter-glow">Z</tspan><tspan class="letter-glow">E</tspan><tspan class="letter-glow">N</tspan>
+              <tspan class="letter-glow">-</tspan>
+              <tspan class="letter-glow">X</tspan><tspan class="letter-glow">A</tspan><tspan class="letter-glow">I</span>
+            </text>
+          </svg>
+        </div>
+        <div class="text-sm text-var(--text-secondary) font-light tracking-wider">PREMIUM PREDICTION SYSTEM</div>
+      </div>
+  
+      <!-- Navigation Tabs -->
+      <div class="flex justify-center mb-6 bg-gray-800 p-1 rounded-xl">
+        <button id="telegrambotTab" class="tab-button active">
+          <i class="fas fa-robot mr-2"></i>Bot Control
+        </button>
+        <button id="historyTab" class="tab-button inactive">
+          <i class="fas fa-history mr-2"></i>History
+        </button>
+      </div>
+  
+      <!-- Telegram Bot Tab Content -->
+      <div id="telegrambotTabContent" class="tab-content space-y-5">
+        <!-- Bot Settings Card -->
+        <div class="glass-card rounded-xl p-6 shadow-xl border border-gray-700 animate-[float_6s_infinite_ease-in-out]">
+          <div class="flex items-center mb-5">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mr-3">
+              <i class="fas fa-cog text-white text-lg"></i>
+            </div>
+            <h3 class="text-xl font-bold gradient-text">RIZEN AI BOT Settings</h3>
+          </div>
+          
+          <div class="space-y-4">
+            <div>
+              <label for="botToken" class="block text-sm font-medium text-gray-300 mb-1">Bot Token:</label>
+              <input type="text" id="botToken" placeholder="e.g., 123456:ABC-DEF..." 
+                     class="w-full p-3 rounded-lg input-field text-white placeholder-gray-500 focus:outline-none" 
+                     value="79216555032:AAG72fgTVC5NfP0tx" />
+            </div>
+            
+            <div>
+              <label for="channelId" class="block text-sm font-medium text-gray-300 mb-1">Chat ID:</label>
+              <input type="text" id="channelId" placeholder="e.g., @RIZENAIpredictions or -100123456789" 
+                     class="w-full p-3 rounded-lg input-field text-white placeholder-gray-500 focus:outline-none" 
+                     value="@bgmtest1" />
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3 mt-4">
+              <button id="testMessageButton" class="telegram-button" onclick="sendTestMessage()">
+                <i class="fas fa-paper-plane mr-2"></i>Test
+              </button>
+              <button id="sendPredictionButton" class="telegram-button" onclick="sendPrediction()">
+                <i class="fas fa-bullseye mr-2"></i>Send
+              </button>
+              <button id="sendHistoryButton" class="telegram-button" onclick="sendHistory()">
+                <i class="fas fa-clock-rotate-left mr-2"></i>History
+              </button>
+              <button id="autoSendButton" class="telegram-button" onclick="toggleAutoSend()">
+                <i class="fas fa-bolt mr-2"></i>Auto
+              </button>
+            </div>
+            
+            <p id="telegramStatus" class="text-sm text-center text-gray-400 mt-2"></p>
+          </div>
+        </div>
+  
+        <!-- Prediction Goals Card -->
+        <div class="glass-card rounded-xl p-6 shadow-xl border border-gray-700 animate-[float_6s_infinite_ease-in-out]">
+          <div class="flex items-center mb-5">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center mr-3">
+              <i class="fas fa-trophy text-white text-lg"></i>
+            </div>
+            <h3 class="text-xl font-bold gradient-text">Prediction Goals</h3>
+          </div>
+          
+          <div class="space-y-4">
+            <div>
+              <label for="predictionGoal" class="block text-sm font-medium text-gray-300 mb-1">Target Predictions:</label>
+              <input type="number" id="predictionGoal" placeholder="e.g., 5" 
+                     class="w-full p-3 rounded-lg input-field text-white placeholder-gray-500 focus:outline-none text-center" 
+                     value="0" min="0" />
+            </div>
+            
+            <button id="setGoalButton" class="w-full py-3 rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold hover:opacity-90 transition-all" onclick="setPredictionGoal()">
+              <i class="fas fa-bullseye mr-2"></i>Set Target
+            </button>
+            
+            <div class="text-center">
+              <p id="goalStatus" class="text-sm text-gray-400 mt-2"></p>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Current Prediction Card -->
+        <div class="glass-card rounded-xl p-6 shadow-xl border border-gray-700 animate-[float_6s_infinite_ease-in-out]">
+          <div class="flex items-center mb-5">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center mr-3">
+              <i class="fas fa-chart-line text-white text-lg"></i>
+            </div>
+            <h3 class="text-xl font-bold gradient-text">Current Prediction</h3>
+          </div>
+          
+          <div class="space-y-4">
+            <div class="flex justify-between items-center">
+              <span class="text-sm font-medium text-gray-300"><i class="fas fa-calendar-days mr-2 text-purple-400"></i>Period</span>
+              <input type="text" id="periodDisplay" value="-" readonly 
+                     class="w-24 p-2 rounded-lg bg-gray-800 text-center text-white font-bold border border-gray-700" />
+            </div>
+            
+            <div class="relative p-5 rounded-xl bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 text-center">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-50"></div>
+              
+              <div class="text-xs text-gray-400 mb-1">Result</div>
+              <div id="resultDisplay" class="text-lg font-bold text-blue-400 mb-3">-</div>
+              
+              <div class="text-xs text-gray-400 mb-1">AI Prediction</div>
+              <div id="predictionDisplay" class="text-2xl font-bold font-orbitron text-white mb-3">-</div>
+              
+              <div class="text-xs text-gray-400 mb-1">Opposite Number</div>
+              <div id="oppositeNumberDisplay" class="text-lg font-bold text-purple-400">-</div>
+              
+              <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-purple-500 to-transparent opacity-50"></div>
+            </div>
+            
+            <div class="mt-4">
+              <div class="progress-container">
+                <div id="progressBarFill" class="progress-bar-fill" style="width: 100%"></div>
+              </div>
+              <p class="text-center text-xs text-gray-400 mt-2">Confidence: <span id="confidenceDisplay" class="font-bold">CHECK</span></p>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Stats Dashboard Card -->
+        <div class="glass-card rounded-xl p-6 shadow-xl border border-gray-700 animate-[float_6s_infinite_ease-in-out]">
+          <div class="flex items-center mb-5">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center mr-3">
+              <i class="fas fa-chart-pie text-white text-lg"></i>
+            </div>
+            <h3 class="text-xl font-bold gradient-text">Performance Dashboard</h3>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-4 text-center border border-gray-700">
+              <div class="text-sm text-gray-400">Wins</div>
+              <div id="wins" class="text-2xl font-bold text-green-500 mt-1">0</div>
+              <div class="text-xs text-gray-500 mt-1">+0.00%</div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-4 text-center border border-gray-700">
+              <div class="text-sm text-gray-400">Losses</div>
+              <div id="losses" class="text-2xl font-bold text-red-500 mt-1">0</div>
+              <div class="text-xs text-gray-500 mt-1">-0.00%</div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-4 text-center border border-gray-700">
+              <div class="text-sm text-gray-400">Win Rate</div>
+              <div id="accuracy" class="text-2xl font-bold text-blue-400 mt-1">0%</div>
+              <div class="text-xs text-gray-500 mt-1">Accuracy</div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-4 text-center border border-gray-700">
+              <div class="text-sm text-gray-400">Status</div>
+              <div class="text-2xl font-bold text-green-500 mt-1">
+                <i class="fas fa-circle-check"></i>
+              </div>
+              <div class="text-xs text-gray-500 mt-1">Connected</div>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Quick Action Button -->
+        <button class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold hover:opacity-90 transition-all shadow-lg animate-[pulse_3s_infinite]" onclick="showTab('history')">
+          <i class="fas fa-history mr-2"></i> View Full History
+        </button>
+      </div>
+  
+      <!-- History Tab Content -->
+      <div id="historyTabContent" class="tab-content hidden">
+        <div class="glass-card rounded-xl p-6 shadow-xl border border-gray-700 animate-[float_6s_infinite_ease-in-out]">
+          <div class="flex items-center mb-5">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-yellow-600 flex items-center justify-center mr-3">
+              <i class="fas fa-clock-rotate-left text-white text-lg"></i>
+            </div>
+            <h3 class="text-xl font-bold gradient-text">Prediction History</h3>
+          </div>
+          
+          <div id="historyContainer" class="space-y-3 max-h-[400px] overflow-y-auto pr-2"></div>
+          
+          <button class="w-full mt-5 py-3 rounded-xl bg-gradient-to-r from-red-600 to-pink-600 text-white font-bold hover:opacity-90 transition-all shadow-lg animate-[pulse_3s_infinite] button-glow" onclick="showClearHistoryModal()">
+            <i class="fas fa-trash-alt mr-2"></i> Clear All History
+          </button>
+        </div>
+      </div>
+  
+      <!-- Footer -->
+      <div class="footer text-center text-xs text-gray-500 font-medium mt-8 tracking-wider">
+        © 2025 RIZEN X AI BOT | PREMIUM EDITION v3.2.1
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Messages -->
+  <div class="status-card success fade-in-animation" id="successMessage">
+    <i class="fas fa-check-circle mr-2"></i> Login Successful!
+  </div>
+  <div class="status-card error fade-in-animation" id="errorMessage">
+    <i class="fas fa-times-circle mr-2"></i> Invalid Access Key!
+  </div>
+  <div class="status-card warning fade-in-animation" id="expiredMessage">
+    <i class="fas fa-exclamation-circle mr-2"></i> Key Expired!
+  </div>
+
+  <!-- Clear History Modal -->
+  <div id="clearHistoryModal" class="modal-overlay hidden">
+    <div class="modal-content modal-fade-in">
+      <div class="modal-title">Confirm Action</div>
+      <div class="modal-message">Are you sure you want to clear all prediction history? This action cannot be undone.</div>
+      <div class="modal-buttons">
+        <button class="modal-button yes" onclick="confirmClearHistory()">Confirm</button>
+        <button class="modal-button no" onclick="hideClearHistoryModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK Imports -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, collection, query, where, getDocs, Timestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Firebase configuration from your admin panel
+    const firebaseConfig = {
+      apiKey: "AIzaSyDaKEkMkYHF9IYnUgWT7l9FNZgFTtepzhQ",
+      authDomain: "pheonixultra-78e4e.firebaseapp.com",
+      projectId: "pheonixultra-78e4e",
+      storageBucket: "pheonixultra-78e4e.firebasestorage.app",
+      messagingSenderId: "28233805431",
+      appId: "1:28233805431:web:e7fb876a1020b85b186072"
+    };
+    
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const keysCollection = collection(db, 'licenseKeys');
+
+    // DOM Elements
+    const loginPage = document.getElementById('loginPage');
+    const dashboardPage = document.getElementById('dashboardPage');
+    const mainPage = document.getElementById('mainPage');
+    const accessKeyInput = document.getElementById('accessKey');
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const goToMainBtn = document.getElementById('goToMainBtn');
+    const rememberMe = document.getElementById('rememberMe');
+    const successMessage = document.getElementById('successMessage');
+    const errorMessage = document.getElementById('errorMessage');
+    const expiredMessage = document.getElementById('expiredMessage');
+    const keyNameEl = document.getElementById('keyName');
+    const keyValidityEl = document.getElementById('keyValidity');
+    const keyStatusEl = document.getElementById('keyStatus');
+    const countdownTimer = document.getElementById('countdownTimer');
+    const telegrambotTab = document.getElementById('telegrambotTab');
+    const historyTab = document.getElementById('historyTab');
+
+    // Global state for prediction bot
+    let historyData = [];
+    let lastFetchedPeriod = null;
+    let globalPrediction = null;
+    let lastPredictedPair = null;
+    let lastGeneratedPair = null;
+    let isAutoSendEnabled = false;
+    let autoSendInterval = null;
+    let predictionGoal = 0;
+    let predictionsSent = 0;
+    let telegramSentPeriods = {};
+
+    const PREDICTION_IMAGE_URL = 'https://i.ibb.co/Sw01h2BC/Gemini-Generated-Image-lw4c2llw4c2llw4c.png';
+    const WIN_STICKER_IDS = [
+        'CAACAgUAAxkBAAEBg-donNkibZLs9zPl7MRidXxY1FKF3QACBRIAAjRZYFSuC_g0_byf5TYE',
+        'CAACAgUAAxkBAAEBbQRodhtYgSWw6aL76SJ-q4FMCukZVwACaw4AAt8OoVUBa1y8Am15jTYE',
+        'CAACAgUAAxkBAAEBal1ocKwofMy2BKMGPsFkGb6Qqn01aQAClRMAAsLMKFcdlcuvT1EKszYE',
+        'CAACAgUAAxkBAAEBhfFooJoAAqbvWMVtggHteNcuGKKdRwACXRwAAiYSaVQQiZvPI5keKjYE'
+    ];
+    const NUMBER_WIN_STICKER_ID = 'CAACAgUAAxkBAAEBhfNooJofyaQPYk77B0QGfe83gH0gigACbRMAAmKzUFSqQXjp5UjYE';
+
+    // Load Telegram settings from localStorage
+    document.getElementById('botToken').value = localStorage.getItem('botToken') || '';
+    document.getElementById('channelId').value = localStorage.getItem('channelId') || '';
+
+    // Check if there's a remembered key and perform initial page display
+    document.addEventListener('DOMContentLoaded', () => {
+      const rememberedKey = localStorage.getItem('rememberedKey');
+      if (rememberedKey) {
+        accessKeyInput.value = rememberedKey;
+        rememberMe.checked = true;
+      }
+      loginPage.style.display = 'flex';
+      dashboardPage.style.display = 'none';
+      mainPage.style.display = 'none';
+
+      // Add event listeners for tab buttons
+      telegrambotTab.addEventListener('click', () => {
+        console.log('Telegram Bot Tab clicked');
+        showTab('telegrambot');
+      });
+      historyTab.addEventListener('click', () => {
+        console.log('History Tab clicked');
+        showTab('history');
+      });
+    });
+
+    // Make showTab globally accessible for onclick attributes
+    window.showTab = function(tabName) {
+      console.log(`showTab called with: ${tabName}`);
+      const telegrambotTabContent = document.getElementById('telegrambotTabContent');
+      const historyTabContent = document.getElementById('historyTabContent');
+
+      if (tabName === 'telegrambot') {
+        telegrambotTab.classList.add('active');
+        telegrambotTab.classList.remove('inactive');
+        historyTab.classList.add('inactive');
+        historyTab.classList.remove('active');
+        telegrambotTabContent.classList.remove('hidden');
+        historyTabContent.classList.add('hidden');
+      } else {
+        telegrambotTab.classList.add('inactive');
+        telegrambotTab.classList.remove('active');
+        historyTab.classList.add('active');
+        historyTab.classList.remove('inactive');
+        telegrambotTabContent.classList.add('hidden');
+        historyTabContent.classList.remove('hidden');
+      }
+    };
+
+    // Login Functionality
+    loginBtn.addEventListener('click', async () => {
+      const key = accessKeyInput.value.trim();
+      
+      if (!key) {
+        showError("Please enter an access key");
+        return;
+      }
+
+      const q = query(keysCollection, where("value", "==", key));
+      const querySnapshot = await getDocs(q);
+
+      if (querySnapshot.empty) {
+        showError();
+        return;
+      }
+
+      const keyDoc = querySnapshot.docs[0];
+      const keyData = keyDoc.data();
+
+      if (keyData.status === "inactive") {
+        showError("Access key is inactive.");
+        return;
+      }
+
+      let expiresTimestamp = keyData.expires;
+      const isPermanent = keyData.unit === "permanent";
+      const isExpired = !isPermanent && expiresTimestamp.toDate() < new Date();
+
+      if (isExpired) {
+        showExpired();
+        return;
+      }
+
+      if (rememberMe.checked) {
+        localStorage.setItem('rememberedKey', key);
+      } else {
+        localStorage.removeItem('rememberedKey');
+      }
+
+      showSuccess();
+      
+      keyNameEl.textContent = keyData.value;
+      
+      let validityText = "Permanent";
+      let expiresTime = null;
+      if (!isPermanent) {
+        validityText = `${keyData.validity} ${keyData.unit}`;
+        expiresTime = expiresTimestamp.toDate().getTime();
+      }
+      keyValidityEl.textContent = validityText;
+      keyStatusEl.textContent = "ACTIVE";
+      keyStatusEl.style.color = "var(--success-green)";
+      
+      if (!isPermanent) {
+          startCountdown(expiresTime);
+      } else {
+          countdownTimer.textContent = "PERMANENT";
+      }
+
+      setTimeout(() => {
+        loginPage.style.display = 'none';
+        dashboardPage.style.display = 'flex';
+        dashboardPage.classList.add('fade-in-animation');
+      }, 1500);
+    });
+
+    // Logout Functionality
+    logoutBtn.addEventListener('click', () => {
+      dashboardPage.style.display = 'none';
+      mainPage.style.display = 'none';
+      loginPage.style.display = 'flex';
+      accessKeyInput.value = '';
+      loginPage.classList.add('fade-in-animation');
+    });
+
+    // Go to Main Page
+    goToMainBtn.addEventListener('click', () => {
+      dashboardPage.style.display = 'none';
+      mainPage.style.display = 'block';
+      mainPage.classList.add('fade-in-animation');
+      
+      // Initialize prediction bot on page entry
+      updateHistory();
+      updateStats();
+      updateGoalStatus();
+      setInterval(updatePrediction, 5000);
+    });
+
+    // Utility functions for messages and countdown
+    function showSuccess() {
+      successMessage.style.display = 'block';
+      successMessage.classList.add('success-animation');
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+        successMessage.classList.remove('success-animation');
+      }, 2000);
+    }
+
+    function showError(message = "Invalid access key") {
+      errorMessage.innerHTML = `<i class="fas fa-times-circle mr-2"></i> ${message}`;
+      errorMessage.style.display = 'block';
+      errorMessage.classList.add('error-animation');
+      accessKeyInput.classList.add('shake-animation');
+      setTimeout(() => {
+        errorMessage.style.display = 'none';
+        errorMessage.classList.remove('error-animation');
+        accessKeyInput.classList.remove('shake-animation');
+      }, 2000);
+    }
+
+    function showExpired() {
+      expiredMessage.style.display = 'block';
+      expiredMessage.classList.add('error-animation');
+      accessKeyInput.classList.add('shake-animation');
+      setTimeout(() => {
+        expiredMessage.style.display = 'none';
+        expiredMessage.classList.remove('error-animation');
+        accessKeyInput.classList.remove('shake-animation');
+      }, 2000);
+    }
+
+    function startCountdown(expiryTime) {
+      function updateTimer() {
+        const now = new Date().getTime();
+        const distance = expiryTime - now;
+        if (distance < 0) {
+          clearInterval(timerInterval);
+          countdownTimer.textContent = "EXPIRED";
+          return;
+        }
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        countdownTimer.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+      }
+      updateTimer();
+      const timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    // Main Page Logic
+    async function validateTelegramSettings() {
+      const botToken = document.getElementById('botToken').value.trim();
+      const channelId = document.getElementById('channelId').value.trim();
+      const telegramStatus = document.getElementById('telegramStatus');
+      telegramStatus.innerText = 'Validating Telegram settings...';
+      if (!botToken || !channelId) {
+        telegramStatus.innerText = 'Error: Enter both Bot Token and Chat ID.';
+        return false;
+      }
+      try {
+        const botResponse = await fetch(`https://api.telegram.org/bot${botToken}/getMe`);
+        const botData = await botResponse.json();
+        if (!botData.ok) {
+          telegramStatus.innerText = `Error: Invalid Bot Token - ${botData.description}`;
+          return false;
+        }
+        localStorage.setItem('botToken', botToken);
+        localStorage.setItem('channelId', channelId);
+        telegramStatus.innerText = 'Success: Telegram settings saved!';
+        return true;
+      } catch (error) {
+        telegramStatus.innerText = `Error: ${error.message}`;
+        return false;
+      }
+    }
+
+    async function sendTestMessage() {
+      const botToken = document.getElementById('botToken').value.trim();
+      const channelId = document.getElementById('channelId').value.trim();
+      const telegramStatus = document.getElementById('telegramStatus');
+      if (!(await validateTelegramSettings())) return;
+      const testMessage = '✅ RIZEN AI BOT - Connection Test Successful!';
+      try {
+        const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            chat_id: channelId, 
+            text: testMessage,
+            parse_mode: 'HTML'
+          })
+        });
+        const data = await response.json();
+        if (data.ok) {
+          telegramStatus.innerText = 'Test message sent successfully!';
+          showToast('Test message sent successfully');
+        } else {
+          telegramStatus.innerText = `Error: ${data.description}`;
+          showToast(`Error: ${data.description}`);
+        }
+      } catch (error) {
+        telegramStatus.innerText = `Error: ${error.message}`;
+        showToast(`Error: ${error.message}`);
+      }
+    }
+
+    async function sendPredictionMessageToTelegram(period, prediction, predictedPair) {
+        const botToken = document.getElementById('botToken').value.trim();
+        const channelId = document.getElementById('channelId').value.trim();
+        if (!botToken || !channelId) return;
+
+        const date = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).split('/').join('-');
+        
+        let message = `🚀 <b>RIZEN X AI PREDICTION</b> 🚀
+
+╔═◈═◈═◈═◈═◈═╗
+📅 <b>Date:</b> ${date}
+🎯 <b>Name:</b> RIZEN AI BOT
+⏳ <b>Wingo:</b> 1Min
+🔢 <b>Period No:</b> ${period}
+╚═◈═◈═◈═◈═◈═╝
+
+📊 <b>RESULT INFO</b> 📊
+✅ <b>Big/Small:</b> ${prediction}
+✅ <b>Numbers:</b> ${predictedPair}
+──────✦✧✦──────`;
+
+        try {
+            const photoResponse = await fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: channelId,
+                    photo: PREDICTION_IMAGE_URL,
+                    caption: message,
+                    parse_mode: 'HTML'
+                })
+            });
+            const photoData = await photoResponse.json();
+            if (!photoData.ok) {
+                document.getElementById('telegramStatus').innerText = `Error sending photo for period ${period}: ${photoData.description}`;
+                showToast(`Error sending prediction`);
+                return false;
+            }
+            showToast('Prediction sent successfully');
+            return true;
+        } catch (error) {
+            console.error(`Telegram error sending prediction for period ${period}:`, error.message);
+            document.getElementById('telegramStatus').innerText = `Telegram Error: ${error.message}`;
+            showToast(`Error: ${error.message}`);
+            return false;
+        }
+    }
+
+    async function sendStickerToTelegram(period, winType) {
+        const botToken = document.getElementById('botToken').value.trim();
+        const channelId = document.getElementById('channelId').value.trim();
+        if (!botToken || !channelId) return;
+
+        let stickerId;
+        if (winType === 'NUMBER_WIN') {
+            stickerId = NUMBER_WIN_STICKER_ID;
+        } else if (winType === 'BIGSMALL_WIN') {
+            stickerId = WIN_STICKER_IDS[Math.floor(Math.random() * WIN_STICKER_IDS.length)];
+        } else {
+            return;
+        }
+        
+        try {
+            const stickerResponse = await fetch(`https://api.telegram.org/bot${botToken}/sendSticker`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: channelId, sticker: stickerId })
+            });
+            const stickerData = await stickerResponse.json();
+            if (!stickerData.ok) {
+                document.getElementById('telegramStatus').innerText = `Error sending sticker for period ${period}: ${stickerData.description}`;
+            }
+        } catch (error) {
+            console.error(`Telegram error sending sticker for period ${period}:`, error.message);
+            document.getElementById('telegramStatus').innerText = `Telegram Error: ${error.message}`;
+        }
+    }
+
+    async function sendPrediction() {
+      if (!(await validateTelegramSettings())) return;
+      const period = document.getElementById('periodDisplay').value;
+      if (period === '-' || globalPrediction === null) {
+        document.getElementById('telegramStatus').innerText = 'Error: No prediction available to send.';
+        showToast('No prediction available');
+        return;
+      }
+      if (telegramSentPeriods[period] && telegramSentPeriods[period].predictionSent) {
+          document.getElementById('telegramStatus').innerText = 'Prediction already sent for this period.';
+          showToast('Prediction already sent');
+          return;
+      }
+      const success = await sendPredictionMessageToTelegram(period, globalPrediction, lastPredictedPair);
+      if (success) {
+          document.getElementById('telegramStatus').innerText = 'Prediction sent successfully!';
+          if (!telegramSentPeriods[period]) telegramSentPeriods[period] = {};
+          telegramSentPeriods[period].predictionSent = true;
+          predictionsSent++;
+          updateGoalStatus();
+      }
+    }
+
+    async function sendHistory() {
+      if (!(await validateTelegramSettings())) return;
+      const botToken = document.getElementById('botToken').value.trim();
+      const channelId = document.getElementById('channelId').value.trim();
+      if (historyData.length === 0) {
+        document.getElementById('telegramStatus').innerText = 'Error: No history available to send.';
+        showToast('No history available');
+        return;
+      }
+      let historyMessage = '📜 <b>RIZEN X AI PREDICTION HISTORY</b> 📜\n\n';
+      historyData.slice(0, 5).forEach(item => {
+        const statusIcon = item.resultStatus === "WIN" ? "✅" : item.resultStatus === "LOSS" ? "❌" : "⏳";
+        historyMessage += `<b>${statusIcon} Period:</b> ${item.period}\n<b>Prediction:</b> ${item.prediction} (${item.predictedPair})\n<b>Result:</b> ${item.result !== "-" ? item.result : 'Pending'}\n<b>Status:</b> ${item.resultStatus}\n\n`;
+      });
+      try {
+        await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            chat_id: channelId, 
+            text: historyMessage,
+            parse_mode: 'HTML'
+          })
+        });
+        document.getElementById('telegramStatus').innerText = 'History sent successfully!';
+        showToast('History sent successfully');
+      } catch (error) {
+        document.getElementById('telegramStatus').innerText = `Error: ${error.message}`;
+        showToast(`Error: ${error.message}`);
+      }
+    }
+
+    function toggleAutoSend() {
+      isAutoSendEnabled = !isAutoSendEnabled;
+      const autoSendButton = document.getElementById('autoSendButton');
+      autoSendButton.innerHTML = isAutoSendEnabled ? '<i class="fas fa-stop-circle mr-2"></i>Disable Auto' : '<i class="fas fa-bolt mr-2"></i>Enable Auto';
+      autoSendButton.classList.toggle('enabled', isAutoSendEnabled);
+      document.getElementById('telegramStatus').innerText = isAutoSendEnabled ? 'Auto Send Enabled' : 'Auto Send Disabled';
+      showToast(isAutoSendEnabled ? 'Auto Send Enabled' : 'Auto Send Disabled');
+      if (isAutoSendEnabled) {
+        if (autoSendInterval) clearInterval(autoSendInterval);
+        autoSendInterval = setInterval(async () => {
+          await updatePrediction();
+        }, 5000);
+      } else {
+        clearInterval(autoSendInterval);
+        autoSendInterval = null;
+      }
+    }
+
+    function setPredictionGoal() {
+      const inputGoal = parseInt(document.getElementById('predictionGoal').value);
+      if (isNaN(inputGoal) || inputGoal < 0) {
+        document.getElementById('goalStatus').innerText = 'Please enter a valid number for the goal.';
+        showToast('Invalid goal value');
+        return;
+      }
+      predictionGoal = inputGoal;
+      predictionsSent = 0;
+      updateGoalStatus();
+      document.getElementById('goalStatus').innerText = `Prediction goal set to ${predictionGoal}. Current: ${predictionsSent}/${predictionGoal}`;
+      showToast(`Goal set: ${predictionGoal} predictions`);
+    }
+
+    function updateGoalStatus() {
+      const goalStatusElement = document.getElementById('goalStatus');
+      if (predictionGoal > 0) {
+        goalStatusElement.innerText = `Sent: ${predictionsSent} / Goal: ${predictionGoal}`;
+        if (predictionsSent >= predictionGoal) {
+          goalStatusElement.innerHTML = `<span class="text-green-500 font-bold">Target Completed! Profit Success 🍾🎉</span>`;
+          sendGoalCompletionMessage();
+          predictionGoal = 0;
+          predictionsSent = 0;
+          document.getElementById('predictionGoal').value = 0;
+          if (isAutoSendEnabled) {
+            toggleAutoSend();
+            document.getElementById('telegramStatus').innerText = 'Auto Send Disabled (Goal Met)';
+          }
+        }
+      } else {
+        goalStatusElement.innerText = 'Set a goal to track auto-sends.';
+      }
+    }
+
+    async function sendGoalCompletionMessage() {
+      const botToken = document.getElementById('botToken').value.trim();
+      const channelId = document.getElementById('channelId').value.trim();
+      if (!botToken || !channelId) return;
+      const message = '🎯 <b>TARGET COMPLETED!</b> 🎯\n\nProfit Success Achieved! 🍾🎉\n\nRIZEN AI BOT - Premium Prediction System';
+      try {
+        await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            chat_id: channelId, 
+            text: message,
+            parse_mode: 'HTML'
+          })
+        });
+      } catch (error) {
+        console.error('Error sending goal completion message:', error.message);
+      }
+    }
+
+    function generatePrediction() {
+      const r = Math.floor(Math.random() * 10);
+      const big_pairs = ["1+3", "2+4", "3+5", "4+6"];
+      const small_pairs = ["6+8", "7+9", "8+0", "9+1"];
+      let pool, size;
+      if (r < 5) {
+          pool = small_pairs;
+          size = 'Small';
+      } else {
+          pool = big_pairs;
+          size = 'Big';
+      }
+      let pair = pool[Math.floor(Math.random() * pool.length)];
+      if (pair === lastGeneratedPair) {
+          const alt = pool.filter(p => p !== pair);
+          if (alt.length > 0) {
+              pair = alt[Math.floor(Math.random() * alt.length)];
+          }
+      }
+      lastGeneratedPair = pair;
+      return { pair: pair, size: size };
+    }
+
+    async function fetchGameResult() {
+      try {
+        let response = await fetch("https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?ts", {
+          method: "GET",
+          headers: { "Content-Type": "application/json" }
+        });
+        let data = await response.json();
+        return data?.data?.list?.[0] || null;
+      } catch (e) {
+        console.error("API Error", e);
+        return null;
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.innerText = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    async function updatePrediction() {
+        const latestApiResult = await fetchGameResult();
+        if (!latestApiResult || latestApiResult.issueNumber === undefined || latestApiResult.number === undefined) {
+            console.log("No valid result from API or missing issueNumber/number.");
+            return;
+        }
+        const currentApiPeriod = latestApiResult.issueNumber;
+        if (historyData.length > 0 && historyData[0].resultStatus === "Pending" && historyData[0].period === currentApiPeriod) {
+            const pendingPrediction = historyData[0];
+            const actualNumber = Number(latestApiResult.number);
+            const actualType = actualNumber >= 5 ? "Big" : "Small";
+            const bigSmallWin = (actualType.toLowerCase() === pendingPrediction.prediction.toLowerCase());
+            const predictedDigits = pendingPrediction.predictedPair.split('+').map(Number);
+            const numberWin = predictedDigits.includes(actualNumber);
+            let status;
+            let calculation;
+            let stickerType;
+            if (bigSmallWin || numberWin) {
+                status = 'WIN';
+                if (numberWin) {
+                    calculation = `Number Match! (${pendingPrediction.predictedPair} vs ${actualNumber})`;
+                    stickerType = 'NUMBER_WIN';
+                } else {
+                    calculation = `Big/Small Match! (${pendingPrediction.prediction} vs ${actualType})`;
+                    stickerType = 'BIGSMALL_WIN';
+                }
+            } else {
+                status = 'LOSS';
+                calculation = `No Match. (${pendingPrediction.prediction} vs ${actualType}) & (${pendingPrediction.predictedPair} vs ${actualNumber})`;
+            }
+            pendingPrediction.result = actualNumber;
+            pendingPrediction.resultStatus = status;
+            pendingPrediction.resultType = actualType;
+            pendingPrediction.calculation = calculation;
+            if (isAutoSendEnabled && status === "WIN" && (!telegramSentPeriods[currentApiPeriod] || !telegramSentPeriods[currentApiPeriod].stickerSent)) {
+                await sendStickerToTelegram(currentApiPeriod, stickerType);
+                if (!telegramSentPeriods[currentApiPeriod]) telegramSentPeriods[currentApiPeriod] = {};
+                telegramSentPeriods[currentApiPeriod].stickerSent = true;
+            }
+            updateHistory();
+            updateStats();
+        }
+        const nextPeriodForPrediction = (BigInt(currentApiPeriod) + 1n).toString();
+        const existingPredictionInHistory = historyData.find(item => item.period === nextPeriodForPrediction);
+        if (!existingPredictionInHistory) {
+            const newPrediction = generatePrediction();
+            globalPrediction = newPrediction.size;
+            lastPredictedPair = newPrediction.pair;
+            historyData.unshift({
+                period: nextPeriodForPrediction,
+                prediction: globalPrediction,
+                predictedPair: lastPredictedPair,
+                result: "-",
+                resultStatus: "Pending",
+                resultType: "-",
+                calculation: "-"
+            });
+            document.getElementById("periodDisplay").value = nextPeriodForPrediction;
+            document.getElementById("predictionDisplay").innerText = `${globalPrediction} (${lastPredictedPair})`;
+            document.getElementById("oppositeNumberDisplay").innerText = "-";
+            document.getElementById("confidenceDisplay").innerText = `CHECK`;
+            document.getElementById("progressBarFill").style.width = `100%`;
+            if (isAutoSendEnabled && predictionsSent < predictionGoal) {
+                if (!telegramSentPeriods[nextPeriodForPrediction] || !telegramSentPeriods[nextPeriodForPrediction].predictionSent) {
+                    const success = await sendPredictionMessageToTelegram(nextPeriodForPrediction, globalPrediction, lastPredictedPair);
+                    if (success) {
+                        if (!telegramSentPeriods[nextPeriodForPrediction]) telegramSentPeriods[nextPeriodForPrediction] = {};
+                        telegramSentPeriods[nextPeriodForPrediction].predictionSent = true;
+                        predictionsSent++;
+                        updateGoalStatus();
+                    }
+                }
+            }
+            updateHistory();
+        } else {
+            document.getElementById("periodDisplay").value = existingPredictionInHistory.period;
+            document.getElementById("predictionDisplay").innerText = `${existingPredictionInHistory.prediction} (${existingPredictionInHistory.predictedPair})`;
+            document.getElementById("oppositeNumberDisplay").innerText = "-";
+            document.getElementById("confidenceDisplay").innerText = `CHECK`;
+            document.getElementById("progressBarFill").style.width = `100%`;
+            updateHistory();
+        }
+        document.getElementById("resultDisplay").innerText = (historyData.length > 0 && historyData[0].resultStatus !== 'Pending') ? historyData[0].resultType : "-";
+        lastFetchedPeriod = currentApiPeriod;
+    }
+
+    function updateHistory() {
+      const container = document.getElementById("historyContainer");
+      container.innerHTML = historyData.map((item, index) => {
+        let borderColor = item.resultStatus === "WIN" ? "border-green-500" : 
+                         item.resultStatus === "LOSS" ? "border-red-500" : "border-yellow-500";
+        let bgColor = item.resultStatus === "WIN" ? "bg-gradient-to-r from-green-900/30 to-green-800/20" : 
+                      item.resultStatus === "LOSS" ? "bg-gradient-to-r from-red-900/30 to-red-800/20" : 
+                      "bg-gradient-to-r from-yellow-900/30 to-amber-800/20";
+        let statusBadge = item.resultStatus === "WIN" ? "badge-win" : 
+                          item.resultStatus === "LOSS" ? "badge-loss" : "badge-pending";
+        
+        return `
+          <div class="history-card ${bgColor} rounded-lg p-4 border-l-4 ${borderColor} shadow-sm">
+            <div class="flex justify-between items-start">
+              <div class="flex-1">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm font-medium text-gray-300">Period ${item.period}</span>
+                  <span class="${statusBadge}">${item.resultStatus}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-sm">
+                  <div>
+                    <div class="text-gray-400">Prediction</div>
+                    <div class="font-medium">${item.prediction}</div>
+                  </div>
+                  <div>
+                    <div class="text-gray-400">Numbers</div>
+                    <div class="font-medium">${item.predictedPair}</div>
+                  </div>
+                  <div>
+                    <div class="text-gray-400">Result</div>
+                    <div class="font-medium">${item.result !== "-" ? item.result : "Pending"}</div>
+                  </div>
+                  <div>
+                    <div class="text-gray-400">Type</div>
+                    <div class="font-medium">${item.resultType !== "-" ? item.resultType : "-"}</div>
+                  </div>
+                </div>
+                ${item.calculation !== "-" ? `
+                <div class="mt-2 text-xs text-gray-400">
+                  <i class="fas fa-info-circle mr-1"></i> ${item.calculation}
+                </div>` : ''}
+              </div>
+              <div class="ml-3 flex flex-col items-center">
+                <button onclick="deleteHistory(${index})" class="p-2 text-red-400 hover:text-red-300 transition-colors">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function updateStats() {
+      const wins = historyData.filter(item => item.resultStatus === "WIN").length;
+      const losses = historyData.filter(item => item.resultStatus === "LOSS").length;
+      const total = wins + losses;
+      const accuracy = total > 0 ? ((wins / total) * 100).toFixed(2) : 0;
+      document.getElementById("wins").textContent = wins;
+      document.getElementById("losses").textContent = losses;
+      document.getElementById("accuracy").textContent = `${accuracy}%`;
+    }
+
+    function deleteHistory(index) {
+      if (historyData[index]) {
+        delete telegramSentPeriods[historyData[index].period];
+      }
+      historyData.splice(index, 1);
+      showToast("History entry deleted");
+      updateHistory();
+      updateStats();
+    }
+
+    function showClearHistoryModal() {
+      document.getElementById("clearHistoryModal").classList.remove("hidden");
+    }
+
+    function hideClearHistoryModal() {
+      document.getElementById("clearHistoryModal").classList.add("hidden");
+    }
+
+    function confirmClearHistory() {
+      clearHistory();
+      showToast("History cleared");
+      hideClearHistoryModal();
+    }
+
+    function clearHistory() {
+      historyData = [];
+      predictionsSent = 0;
+      telegramSentPeriods = {};
+      updateHistory();
+      updateStats();
+      updateGoalStatus();
+    }
+  </script>
+</body>
+</html>
